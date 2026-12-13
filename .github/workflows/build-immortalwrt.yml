@@ -145,30 +145,41 @@ jobs:
         run: |
           ./scripts/feeds update -a
 
-      - name: Run diy-part2.sh (TurboACC, conflict fixes, IP 192.168.50.189)
+      - name: Run diy-part2.sh (conflict fixes, IP 192.168.50.189)
         working-directory: openwrt
         run: |
           chmod +x "${GITHUB_WORKSPACE}/scripts/diy-part2.sh"
           "${GITHUB_WORKSPACE}/scripts/diy-part2.sh"
 
-      - name: Load J4125 x86_64 config
+      - name: Load J4125 x86_64 config & sanity check
         working-directory: openwrt
         run: |
           cp "${GITHUB_WORKSPACE}/config/x86_64.config" .config
           make defconfig
+          echo ">>> 校验核心组件是否已正确启用:"
+          for pkg in kmod-igc luci-app-store luci-app-openclash luci-app-passwall luci-app-nikki luci-app-mosdns luci-app-dockerman luci-app-lucky; do
+            if grep -q "^CONFIG_PACKAGE_${pkg}=y" .config; then
+              echo "    [OK] ${pkg}"
+            else
+              echo "    [MISSING] ${pkg} 未被启用，终止构建以便排查！"
+              exit 1
+            fi
+          done
 
-      - name: Cache download directory
+      - name: Cache download & ccache directories
         uses: actions/cache@v4
         with:
-          path: openwrt/dl
-          key: dl-${{ env.REPO_BRANCH }}-${{ hashFiles('config/x86_64.config', 'scripts/diy-part1.sh') }}
+          path: |
+            openwrt/dl
+            openwrt/.ccache
+          key: dl-ccache-${{ env.REPO_BRANCH }}-${{ hashFiles('config/x86_64.config', 'scripts/diy-part1.sh') }}
           restore-keys: |
-            dl-${{ env.REPO_BRANCH }}-
+            dl-ccache-${{ env.REPO_BRANCH }}-
 
       - name: Download source packages
         working-directory: openwrt
         run: |
-          make download -j8
+          make download -j8 || make download -j1 V=s
           find dl -size -1024c -exec ls -l {} \;
           find dl -size -1024c -exec rm -f {} \;
 
@@ -223,7 +234,8 @@ jobs:
           - **分区大小**: Boot 128MB / RootFS 2048MB (SquashFS + F2FS)
           - **核心亮点**:
             - 新增 **iStore 软件商店** (\`luci-app-store\`)
-            - 完整复刻 J4125 4×2.5G (\`igc\`) 驱动与全部 28 个常用插件（OpenClash / PassWall / Nikki / AdGuardHome / MosDNS / SmartDNS / Docker / Lucky / DDNSTO / 易有云 / ZeroTier / TurboACC / OAF / Bandix / qBittorrent / FileBrowser 等）
+            - 完整集成 J4125 4×2.5G (\`igc\`) 驱动与原生 Firewall4 Flow Offload + Fullcone NAT + BBR
+            - 内置核心插件：OpenClash / PassWall / Nikki / AdGuardHome / MosDNS / SmartDNS / Docker / Lucky / DDNSTO / 易有云 / ZeroTier / OAF / MWAN3 / SQM / qBittorrent / FileBrowser / DiskMan / PartExp 等
             - 内置 5 套主题（Bootstrap / Material / Material3 / Glass / Alpha）
 
           ### 升级说明

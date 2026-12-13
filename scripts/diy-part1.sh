@@ -48,17 +48,16 @@ clone_pkg "vernesong/OpenClash"              "openclash"               "master"
 clone_pkg "sbwml/luci-app-mosdns"            "luci-app-mosdns"         "v5"
 clone_pkg "kongfl888/luci-app-adguardhome"   "luci-app-adguardhome"
 
-# 内网穿透 / 工具：Lucky / OAF 应用过滤 / Bandix 流量监控 / PartExp / PowerOff
+# 内网穿透 / 工具：Lucky / OAF 应用过滤 / PartExp / PowerOff
 clone_pkg "gdy666/luci-app-lucky"            "luci-app-lucky"          "main"
 clone_pkg "destan19/OpenAppFilter"           "OpenAppFilter"           "master"
-clone_pkg "timsaya/openwrt-bandix"           "openwrt-bandix"
-clone_pkg "timsaya/luci-app-bandix"          "luci-app-bandix"
 clone_pkg "sirpdboy/luci-app-partexp"        "luci-app-partexp"
 clone_pkg "sirpdboy/luci-app-poweroffdevice" "luci-app-poweroffdevice"
 
-# 额外主题：Glass / Alpha / Material3
+# 额外主题：Glass / Alpha (+ config 依赖) / Material3
 clone_pkg "rchen14b/luci-theme-glass"        "luci-theme-glass"
 clone_pkg "derisamedia/luci-theme-alpha"     "luci-theme-alpha"
+clone_pkg "derisamedia/luci-app-alpha-config" "luci-app-alpha-config"
 clone_pkg "KawaiiHachimi/luci-theme-material3" "luci-theme-material3"
 
 echo ">>> [DIY-1] 完成！"

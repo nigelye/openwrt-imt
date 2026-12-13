@@ -21,13 +21,8 @@ rm -rf feeds/luci/applications/luci-app-adguardhome
 rm -rf feeds/packages/net/lucky
 rm -rf feeds/luci/applications/luci-app-lucky
 
-echo ">>> [DIY-2] 集成 TurboACC (Firewall4 + nft-fullcone + Flow Offload，无 SFE 内核补丁更稳定)..."
-if curl -fsSL https://raw.githubusercontent.com/chenmozhijin/turboacc/luci/add_turboacc.sh -o add_turboacc.sh; then
-    bash add_turboacc.sh --no-sfe
-    rm -f add_turboacc.sh
-else
-    echo "WARNING: 下载 add_turboacc.sh 失败，将跳过 TurboACC 集成。"
-fi
+# 说明：ImmortalWrt 24.10 原生 Firewall4 已内置 Flow Offloading 与 Fullcone NAT (kmod-nft-fullcone)
+# 不再使用 chenmozhijin/turboacc 侵入式内核补丁，避免 6.6 内核小版本升级时 patch 冲突导致定时编译失败
 
 echo ">>> [DIY-2] 重新安装全部 Feeds（优先使用自定义 Feeds）..."
 ./scripts/feeds install -a -f -p istore
