@@ -22,8 +22,8 @@ add_feed "nas"               "https://github.com/linkease/nas-packages;master"
 add_feed "nas_luci"          "https://github.com/linkease/nas-packages-luci;main"
 
 # 科学上网生态（PassWall / Nikki）
-add_feed "passwall_packages" "https://github.com/xiaorouji/openwrt-passwall-packages;main"
-add_feed "passwall_luci"     "https://github.com/xiaorouji/openwrt-passwall;main"
+add_feed "passwall_packages" "https://github.com/Openwrt-Passwall/openwrt-passwall-packages;main"
+add_feed "passwall_luci"     "https://github.com/Openwrt-Passwall/openwrt-passwall;main"
 add_feed "nikki"             "https://github.com/nikkinikki-org/OpenWrt-nikki;main"
 
 echo ">>> [DIY-1] 拉取独立第三方插件到 package/custom..."
