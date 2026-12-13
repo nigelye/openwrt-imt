@@ -23,7 +23,7 @@ rm -rf feeds/luci/applications/luci-app-lucky
 
 echo ">>> [DIY-2] 集成 TurboACC (Firewall4 + nft-fullcone + Flow Offload，无 SFE 内核补丁更稳定)..."
 if curl -fsSL https://raw.githubusercontent.com/chenmozhijin/turboacc/luci/add_turboacc.sh -o add_turboacc.sh; then
-    bash add_turboacc.sh --no_sfe
+    bash add_turboacc.sh --no-sfe
     rm -f add_turboacc.sh
 else
     echo "WARNING: 下载 add_turboacc.sh 失败，将跳过 TurboACC 集成。"
